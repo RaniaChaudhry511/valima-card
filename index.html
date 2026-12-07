@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valima Invitation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b2a41'/%3E%3Ctext x='32' y='44' font-size='30' font-family='Georgia,serif' font-weight='bold' fill='%23e8dcc8' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1b2a41;
+    --navy-deep: #111c2e;
+    --beige: #e8dcc8;
+    --beige-light: #f4ede0;
+    --gold: #b89b6a;
+    --text-dark: #1b2a41;
+    --text-light: #f4ede0;
+    box-sizing: border-box;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--beige-light);
+    color: var(--text-dark);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Opening: envelope */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--text-light);
+    text-align: center;
+    transition: opacity .8s ease, visibility .8s ease;
+  }
+  #cover.hide { opacity: 0; visibility: hidden; }
+
+  .envelope {
+    position: relative;
+    width: min(86vw, 340px);
+    height: calc(min(86vw, 340px) * 0.66);
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    filter: drop-shadow(0 18px 30px rgba(0,0,0,.4));
+  }
+  .env-body {
+    position: absolute; inset: 0;
+    background: var(--beige);
+    border-radius: 6px;
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 55%;
+    background: #d6c6a8;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform .9s ease, z-index 0s .45s;
+    z-index: 2;
+    border-radius: 6px 6px 0 0;
+  }
+  .seal {
+    position: absolute;
+    left: 50%; top: 55%;
+    width: 64px; height: 64px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    color: var(--beige);
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.8rem;
+    line-height: 60px;
+    text-align: center;
+    z-index: 3;
+    transition: opacity .3s ease;
+  }
+  .envelope.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+  .envelope.open .seal { opacity: 0; }
+
+  .tap-text {
+    margin-top: 28px;
+    letter-spacing: .15em;
+    font-size: 1rem;
+    color: var(--beige);
+    font-style: italic;
+  }
+
+  /* Main invitation */
+  #invite { display: none; }
+  #invite.show { display: block; animation: rise 1s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    #invite.show { animation: none; }
+    #cover, .env-flap, .seal { transition: none; }
+  }
+
+  /* Header */
+  .hero {
+    background: var(--navy);
+    color: var(--beige);
+    text-align: center;
+    padding: 96px 28px 88px;
+  }
+  .blessing { font-size: 1.25rem; font-style: italic; margin: 0 0 28px; color: var(--beige); }
+  .invite-line {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: .18em;
+    margin: 0 0 18px;
+    color: var(--gold);
+  }
+  .event-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    letter-spacing: .08em;
+    line-height: 1.25;
+    margin: 0;
+    color: var(--beige);
+  }
+  .rule { width: 120px; height: 1px; background: var(--gold); margin: 32px auto 0; }
+
+  section { padding: 64px 24px; text-align: center; }
+  .names-block { background: var(--beige-light); }
+  .role { font-family: 'Cinzel', Georgia, serif; font-size: .85rem; letter-spacing: .25em; color: var(--gold); margin: 0; }
+  .names {
+    font-family: 'Pinyon Script', cursive;
+    font-size: clamp(3rem, 12vw, 4.8rem);
+    line-height: 1.2;
+    margin: 6px 0 4px;
+    color: var(--navy);
+  }
+  .parents { font-size: 1.05rem; color: #5a6578; margin: 0 0 4px; font-style: italic; }
+  .amp {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3rem;
+    color: var(--gold);
+    margin: 14px 0;
+    line-height: 1;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: .9rem;
+    color: var(--gold);
+    letter-spacing: .18em;
+    margin: 0 0 18px;
+  }
+  .intro { max-width: 420px; margin: 0 auto; line-height: 1.7; font-size: 1.2rem; }
+
+  .navy-block { background: var(--navy); color: var(--text-light); }
+
+  /* Photo with double gold border */
+  .photo-frame {
+    position: relative;
+    width: min(82vw, 320px);
+    margin: 0 auto;
+    padding: 14px;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+  }
+  .photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+  .photo-wrap {
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Typing line */
+  .typed {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.1rem;
+    letter-spacing: .14em;
+    color: var(--beige);
+    min-height: 1.6em;
+    margin: 0 0 32px;
+  }
+  .typed::after {
+    content: "|";
+    color: var(--gold);
+    margin-left: 2px;
+    animation: blink .8s step-end infinite;
+  }
+  .typed.done::after { display: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Event cards */
+  .cards { display: grid; gap: 14px; max-width: 420px; margin: 0 auto; }
+  .card { background: var(--beige); border-radius: 12px; padding: 18px; border: 1px solid #d3c3a6; }
+  .card .label { font-family: 'Cinzel', Georgia, serif; font-size: .75rem; letter-spacing: .16em; color: #6d5b3a; display: block; margin-bottom: 6px; }
+  .card .value { font-size: 1.35rem; color: var(--navy); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Countdown */
+  .countdown { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .unit { min-width: 66px; padding: 12px 8px; border: 1px solid var(--gold); border-radius: 10px; }
+  .unit b { display: block; font-size: 2rem; font-weight: 600; color: var(--beige); }
+  .unit span { font-size: .75rem; letter-spacing: .12em; color: var(--gold); }
+
+  /* Button */
+  .btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+
+  /* Contacts */
+  .contact-grid { display: grid; gap: 14px; grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .contact { background: #fff8ec; border: 1px solid #d3c3a6; border-radius: 12px; padding: 16px; }
+  .contact h4 { margin: 0 0 4px; font-size: 1.25rem; color: var(--navy); font-weight: 600; }
+  .contact p { margin: 0 0 10px; color: #5a6578; font-size: 1.05rem; }
+  .contact .btns { display: flex; gap: 8px; justify-content: center; }
+  .contact a { flex: 1; padding: 9px 0; border-radius: 999px; text-decoration: none; font-size: 1rem; font-weight: 600; }
+  .contact a.call { border: 1px solid var(--navy); color: var(--navy); }
+  .contact a.wa { background: #25D366; color: #ffffff; }
+
+  footer {
+    padding: 36px 16px;
+    text-align: center;
+    background: var(--navy-deep);
+    color: var(--gold);
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- Opening: tap the envelope -->
+<div id="cover">
+  <button class="envelope" id="envelope" aria-label="Open invitation">
+    <span class="env-body"></span>
+    <span class="env-flap"></span>
+    <span class="seal">SL</span>
+  </button>
+  <p class="tap-text">Tap the envelope to open</p>
+</div>
+
+<main id="invite">
+
+  <!-- Header -->
+  <header class="hero">
+    <p class="blessing">With the blessings of Allah Almighty,</p>
+    <p class="invite-line">YOU ARE CORDIALLY INVITED TO THE</p>
+    <h2 class="event-title">Valima Ceremony</h2>
+    <div class="rule"></div>
+  </header>
+
+  <!-- Names -->
+  <section class="names-block">
+    <p class="role">GROOM</p>
+    <h1 class="names">Sikandar</h1>
+    <p class="parents">S/o [Father's Name] (Late)</p>
+    <div class="amp">&amp;</div>
+    <p class="role">BRIDE</p>
+    <h1 class="names">Lisa</h1>
+    <p class="parents">D/o [Father's Name] (Late)</p>
+  </section>
+
+  <!-- Photo with typing line -->
+  <section class="navy-block">
+    <div class="photo-frame">
+      <div class="photo-wrap">
+        <img src="walima-couple.jpg" alt="Couple">
+      </div>
+    </div>
+    <p class="typed" id="typed" data-text="Two hearts, one journey"></p>
+  </section>
+
+  <!-- Invitation text -->
+  <section>
+    <p class="intro">Aap sab ko dil se khush-aamdeed. Hamari khushi mein shamil hone ke liye tashreef laiye aur dua-on se nawazein.</p>
+  </section>
+
+  <!-- Event details -->
+  <section>
+    <p class="eyebrow">THE CELEBRATION</p>
+    <div class="cards">
+      <div class="card"><span class="label">EVENT</span><span class="value">Valima Ceremony</span></div>
+      <div class="card"><span class="label">DATE</span><span class="value">Thursday, 31 December 2026</span></div>
+      <div class="row">
+        <div class="card"><span class="label">TIME</span><span class="value">8:00 PM</span></div>
+        <div class="card"><span class="label">VENUE</span><span class="value">[Venue Name]</span></div>
+      </div>
+      <div class="card"><span class="label">ADDRESS</span><span class="value">[Full Address]</span></div>
+    </div>
+    <a class="btn" href="https://maps.google.com/?q=[Venue+Address]" target="_blank" rel="noopener">Open Google Map</a>
+  </section>
+
+  <!-- Countdown -->
+  <section class="navy-block">
+    <p class="eyebrow">COUNTING DOWN</p>
+    <div class="countdown">
+      <div class="unit"><b id="d">--</b><span>DAYS</span></div>
+      <div class="unit"><b id="h">--</b><span>HOURS</span></div>
+      <div class="unit"><b id="m">--</b><span>MINUTES</span></div>
+      <div class="unit"><b id="s">--</b><span>SECONDS</span></div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section>
+    <p class="eyebrow">FOR FURTHER INFORMATION</p>
+    <div class="contact-grid">
+      <div class="contact">
+        <h4>[Contact Name 1]</h4>
+        <p>[Phone Number]</p>
+        <div class="btns"><a class="call" href="tel:[PhoneNumber]">Call</a><a class="wa" href="https://wa.me/[PhoneNumber]" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+      <div class="contact">
+        <h4>[Contact Name 2]</h4>
+        <p>[Phone Number]</p>
+        <div class="btns"><a class="call" href="tel:[PhoneNumber]">Call</a><a class="wa" href="https://wa.me/[PhoneNumber]" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Invited by Sikandar &amp; Lisa</footer>
+</main>
+
+<script>
+  // Envelope opening: flap flips, then the invitation appears and the typing starts
+  document.getElementById('envelope').addEventListener('click', function () {
+    this.classList.add('open');
+    setTimeout(function () {
+      document.getElementById('cover').classList.add('hide');
+      document.getElementById('invite').classList.add('show');
+      setTimeout(function () { document.getElementById('cover').style.display = 'none'; }, 800);
+      typeLine();
+    }, 900);
+  });
+
+  // Typing effect for the line under the photo
+  function typeLine() {
+    var el = document.getElementById('typed');
+    var text = el.getAttribute('data-text');
+    var i = 0;
+    el.textContent = '';
+    (function step() {
+      if (i <= text.length) {
+        el.textContent = text.slice(0, i);
+        i++;
+        setTimeout(step, 90);
+      } else {
+        el.classList.add('done');
+      }
+    })();
+  }
+
+  // Countdown to the Valima (Pakistan Standard Time, UTC+5)
+  var target = new Date('2026-12-31T20:00:00+05:00').getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('h').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+    document.getElementById('m').textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+    document.getElementById('s').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
